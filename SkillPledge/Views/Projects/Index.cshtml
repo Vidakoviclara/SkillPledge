@@ -9,6 +9,10 @@
         <h1 class="mb-1">Projects</h1>
         <p class="text-muted mb-0">Find a project where your skills and time can make a difference.</p>
     </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-primary">Post a project</a>
+    }
 </div>
 
 @if (Model.Count == 0)
