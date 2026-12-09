@@ -1,0 +1,63 @@
+@model Project
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<p><a asp-action="Index" class="link-secondary text-decoration-none">&larr; All projects</a></p>
+
+<article>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <h1 class="mb-0">@Model.Title</h1>
+        <partial name="_StatusBadge" model="Model.Status" />
+    </div>
+
+    <p class="text-muted">Posted by @Model.Owner.UserName on @Model.CreatedAt.ToString("MMMM d, yyyy")</p>
+
+    <section class="mb-4" aria-labelledby="description-heading">
+        <h2 id="description-heading" class="h4">About this project</h2>
+        <p class="text-break">@Model.Description</p>
+        <p><strong>Deadline:</strong> @Model.Deadline.ToString("MMMM d, yyyy")</p>
+    </section>
+
+    <section class="mb-4" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="h4">Skills needed</h2>
+        @if (Model.SkillsNeeded.Count == 0)
+        {
+            <p class="text-muted">No specific skills have been listed.</p>
+        }
+        else
+        {
+            @foreach (var skill in Model.SkillsNeeded)
+            {
+                <span class="badge text-bg-light border me-1 mb-1">@skill.Name</span>
+            }
+        }
+    </section>
+
+    <section aria-labelledby="pledges-heading">
+        <h2 id="pledges-heading" class="h4">Pledges (@Model.Pledges.Count)</h2>
+        @if (Model.Pledges.Count == 0)
+        {
+            <p class="text-muted">No one has pledged time to this project yet.</p>
+        }
+        else
+        {
+            <div class="list-group">
+                @foreach (var pledge in Model.Pledges.OrderBy(pledge => pledge.CreatedAt))
+                {
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <strong>@pledge.Skill.Name</strong>
+                            <span>@pledge.Hours hours from @pledge.User.UserName</span>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(pledge.Message))
+                        {
+                            <p class="mb-0 mt-2 text-muted">@pledge.Message</p>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </section>
+</article>
